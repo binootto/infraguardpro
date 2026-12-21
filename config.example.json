@@ -1,0 +1,72 @@
+{
+  "geral": {
+    "max_workers": 12,
+    "cooldown_horas": 12,
+    "timeout_padrao_segundos": 6,
+    "arquivo_estado": "state.json",
+    "arquivo_dashboard": "STATUS.html",
+    "auto_refresh_dashboard_segundos": 60,
+    "ignorar_erros_ssl_autoassinado": false
+  },
+  "hardware": {
+    "cpu_alerta_pct": 80,
+    "cpu_critico_pct": 95,
+    "ram_alerta_pct": 85,
+    "ram_critico_pct": 95,
+    "disco_alerta_pct": 80,
+    "disco_critico_pct": 92,
+    "particao_disco": "/"
+  },
+  "sites_ssl": [
+    {
+      "nome": "Google Public Web",
+      "url": "https://www.google.com",
+      "palavra_chave": "Google",
+      "dias_alerta_ssl": 30,
+      "dias_critico_ssl": 10,
+      "timeout_segundos": 6,
+      "verificar_dns": true
+    },
+    {
+      "nome": "GitHub Status",
+      "url": "https://www.githubstatus.com",
+      "palavra_chave": "GitHub",
+      "dias_alerta_ssl": 30,
+      "dias_critico_ssl": 7,
+      "timeout_segundos": 8,
+      "verificar_dns": true
+    },
+    {
+      "nome": "Exemplo API Interna",
+      "url": "https://api.python.org",
+      "palavra_chave": "Python",
+      "dias_alerta_ssl": 30,
+      "dias_critico_ssl": 10,
+      "timeout_segundos": 6,
+      "verificar_dns": true
+    }
+  ],
+  "portas_tcp": [
+    {
+      "nome": "DNS Cloudflare Primary",
+      "host": "1.1.1.1",
+      "porta": 53,
+      "timeout_segundos": 3,
+      "latencia_alerta_ms": 150
+    },
+    {
+      "nome": "DNS Google Primary",
+      "host": "8.8.8.8",
+      "porta": 443,
+      "timeout_segundos": 3,
+      "latencia_alerta_ms": 200
+    },
+    {
+      "nome": "GitHub SSH",
+      "host": "github.com",
+      "porta": 22,
+      "timeout_segundos": 4,
+      "latencia_alerta_ms": 300
+    }
+  ]
+}

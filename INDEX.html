@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InfraGuard Pro — Documentação Técnica</title>
+  <style>
+    :root {
+      --bg: #0b0f17; --sidebar: #0f1522; --card: #131b2b;
+      --border: #24324a; --text: #e5edf7; --muted: #93a4bc;
+      --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --crit: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); display: flex; line-height: 1.65;
+    }
+    nav {
+      width: 280px; min-height: 100vh; background: var(--sidebar);
+      border-right: 1px solid var(--border); padding: 24px 18px;
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    }
+    nav h2 { font-size: 1.2rem; margin-bottom: 4px; color: var(--accent); }
+    nav p { font-size: 0.82rem; color: var(--muted); margin-bottom: 18px; }
+    nav a {
+      display: block; color: var(--muted); text-decoration: none;
+      padding: 7px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 3px;
+    }
+    nav a:hover { background: rgba(56, 189, 248, 0.12); color: var(--text); }
+    main { flex: 1; padding: 36px 48px; max-width: 1020px; }
+    .banner {
+      background: linear-gradient(135deg, #13223b, #0f172a);
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 12px; padding: 22px 26px; margin-bottom: 32px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .btn {
+      background: var(--accent); color: #06121f; padding: 10px 18px;
+      border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+    }
+    section { margin-bottom: 42px; }
+    h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    h2 {
+      font-size: 1.35rem; color: var(--accent);
+      border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 14px;
+    }
+    h3 { font-size: 1.05rem; margin: 16px 0 8px; }
+    p, li { color: #d6e1f0; font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    .callout { padding: 14px 16px; border-radius: 8px; margin: 14px 0; font-size: 0.92rem; }
+    .tip { background: rgba(34, 197, 94, 0.1); border-left: 4px solid var(--ok); }
+    .warn { background: rgba(245, 158, 11, 0.1); border-left: 4px solid var(--warn); }
+    .sec { background: rgba(239, 68, 68, 0.1); border-left: 4px solid var(--crit); }
+    .code-wrap {
+      position: relative; background: #070a10; border: 1px solid var(--border);
+      border-radius: 10px; margin: 12px 0 18px; overflow: hidden;
+    }
+    pre {
+      padding: 16px; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem; color: #a5f3fc;
+    }
+    .copy-btn {
+      position: absolute; top: 8px; right: 8px; background: #1e293b; color: #e2e8f0;
+      border: 1px solid #334155; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;
+    }
+    .copy-btn:hover { background: #334155; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: #162033; color: var(--accent); }
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      nav { width: 100%; height: auto; position: static; }
+      main { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>InfraGuard Pro</h2>
+    <p>Manual Técnico v2.0</p>
+    <a href="#s1">1. Arquitetura e Fluxo</a>
+    <a href="#s2">2. Pré-requisitos e Ambiente</a>
+    <a href="#s3">3. Segurança (.env)</a>
+    <a href="#s4">4. Sites, Keyword e SSL</a>
+    <a href="#s5">5. Rede e Portas TCP/IP</a>
+    <a href="#s6">6. Execução e Resultados</a>
+    <a href="#s7">7. Agendamento Automático</a>
+    <a href="#s8">8. Troubleshooting</a>
+  </nav>
+  <main>
+    <div class="banner">
+      <div>
+        <h1>InfraGuard Pro</h1>
+        <p>Monitor Inteligente de Infraestrutura, Rede, DNS e SSL com Execução Paralela e Anti-Spam.</p>
+      </div>
+      <a class="btn" href="STATUS.html">Abrir STATUS.html</a>
+    </div>
+    <section id="s1">
+      <h2>1. Arquitetura e Fluxo de Funcionamento</h2>
+      <p>O sistema executa verificações simultâneas de hardware, sites/APIs, certificados SSL/TLS, resolução DNS e portas TCP/IP usando <code>concurrent.futures.ThreadPoolExecutor</code>.</p>
+      <div class="callout tip"><strong>Dica:</strong> Mesmo que um host externo demore 6 segundos para dar timeout, os demais alvos continuam sendo checados em paralelo.</div>
+    </section>
+    <section id="s2">
+      <h2>2. Pré-requisitos e Preparação do Ambiente</h2>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copiar(this)">Copiar Código</button>
+        <pre>python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt</pre>
+      </div>
+    </section>
+    <section id="s3">
+      <h2>3. Configuração de Segurança (.env)</h2>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copiar(this)">Copiar Código</button>
+        <pre>cp .env.example .env</pre>
+      </div>
+      <div class="callout sec"><strong>Segurança:</strong> Nunca armazene tokens ou URLs de Webhook no <code>config.json</code>.</div>
+    </section>
+    <section id="s4">
+      <h2>4. Configurando Sites, Palavras-Chave e Certificados SSL</h2>
+      <p>Copie <code>config.example.json</code> para <code>config.json</code> e edite <code>sites_ssl</code>.</p>
+    </section>
+    <section id="s5">
+      <h2>5. Configurando Varreduras de Rede e Portas TCP/IP</h2>
+      <p>Mapeie portas 22, 80, 443, 445, 1433, 3306, 3389 e 5432 em <code>portas_tcp</code>.</p>
+      <div class="callout warn"><strong>Atenção:</strong> Status <code>FECHADA</code> indica porta recusada; <code>TIMEOUT</code> indica firewall descartando pacotes.</div>
+    </section>
+    <section id="s6">
+      <h2>6. Executando e Interpretando os Resultados</h2>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copiar(this)">Copiar Código</button>
+        <pre>python src/main.py</pre>
+      </div>
+    </section>
+    <section id="s7">
+      <h2>7. Automação em Segundo Plano</h2>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copiar(this)">Copiar Código</button>
+        <pre>*/5 * * * * cd /opt/infraguard-pro && /opt/infraguard-pro/venv/bin/python src/main.py >> logs/infraguard.log 2>&1</pre>
+      </div>
+    </section>
+    <section id="s8">
+      <h2>8. Troubleshooting</h2>
+      <ul>
+        <li><strong>Certificado autoassinado:</strong> Ajuste <code>"ignorar_erros_ssl_autoassinado": true</code>.</li>
+        <li><strong>Codificação Windows:</strong> Use <code>set PYTHONUTF8=1</code>.</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    function copiar(btn) {
+      const pre = btn.parentElement.querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copiado!';
+        setTimeout(() => btn.innerText = orig, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
